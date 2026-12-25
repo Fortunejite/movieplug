@@ -1,5 +1,9 @@
 import { apiClient } from "@/lib/axios";
-import type { TmdbPaginatedResponse, TmdbTvShow } from "./types";
+import type {
+  TmdbDiscoverParams,
+  TmdbPaginatedResponse,
+  TmdbTvShow,
+} from "./types";
 
 export const tvService = {
   async getTrending(page = 1): Promise<TmdbPaginatedResponse<TmdbTvShow>> {
@@ -41,6 +45,16 @@ export const tvService = {
     const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbTvShow>>(
       "/search/tv",
       { params: { query, page, include_adult: false } }
+    );
+    return data;
+  },
+
+  async discover(
+    params: TmdbDiscoverParams = {}
+  ): Promise<TmdbPaginatedResponse<TmdbTvShow>> {
+    const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbTvShow>>(
+      "/discover/tv",
+      { params: { include_adult: false, ...params } }
     );
     return data;
   },

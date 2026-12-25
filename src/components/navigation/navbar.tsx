@@ -40,10 +40,10 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-40 transition-all duration-300",
+          "sticky top-0 z-40 transition-all duration-300 border-b",
           isScrolled
-            ? "bg-[#080808]/95 backdrop-blur-md border-b border-[#262626]/90 shadow-lg"
-            : "bg-gradient-to-b from-black/85 via-black/45 to-transparent border-b border-transparent"
+            ? "bg-[#080808]/95 backdrop-blur-md border-[#262626] shadow-lg"
+            : "bg-[#080808] border-[#262626]/60"
         )}
       >
         <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">

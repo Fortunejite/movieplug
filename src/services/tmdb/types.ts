@@ -107,6 +107,32 @@ export interface TmdbCreditsResponse {
   crew: TmdbCrewMember[];
 }
 
+export interface TmdbImageAsset {
+  aspect_ratio: number;
+  height: number;
+  iso_639_1: string | null;
+  file_path: string;
+  vote_average: number;
+  vote_count: number;
+  width: number;
+}
+
+export interface TmdbImagesResponse {
+  id: number;
+  backdrops: TmdbImageAsset[];
+  logos: TmdbImageAsset[];
+  posters: TmdbImageAsset[];
+}
+
+export interface TmdbDiscoverParams {
+  page?: number;
+  sort_by?: string;
+  with_genres?: string;
+  primary_release_year?: number;
+  first_air_date_year?: number;
+  "vote_average.gte"?: number;
+}
+
 export interface TmdbMultiSearchItem {
   id: number;
   media_type: "movie" | "tv" | "person";

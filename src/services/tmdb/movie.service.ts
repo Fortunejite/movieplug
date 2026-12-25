@@ -1,6 +1,8 @@
 import { apiClient } from "@/lib/axios";
 import type {
   TmdbCreditsResponse,
+  TmdbDiscoverParams,
+  TmdbImagesResponse,
   TmdbMovie,
   TmdbMovieDetails,
   TmdbPaginatedResponse,
@@ -65,6 +67,46 @@ export const movieService = {
   async getCredits(movieId: number): Promise<TmdbCreditsResponse> {
     const { data } = await apiClient.get<TmdbCreditsResponse>(
       `/movie/${movieId}/credits`
+    );
+    return data;
+  },
+
+  async getImages(movieId: number): Promise<TmdbImagesResponse> {
+    const { data } = await apiClient.get<TmdbImagesResponse>(
+      `/movie/${movieId}/images`,
+      { params: { include_image_language: "en,null" } }
+    );
+    return data;
+  },
+
+  async getSimilar(
+    movieId: number,
+    page = 1
+  ): Promise<TmdbPaginatedResponse<TmdbMovie>> {
+    const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbMovie>>(
+      `/movie/${movieId}/similar`,
+      { params: { page } }
+    );
+    return data;
+  },
+
+  async getRecommendations(
+    movieId: number,
+    page = 1
+  ): Promise<TmdbPaginatedResponse<TmdbMovie>> {
+    const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbMovie>>(
+      `/movie/${movieId}/recommendations`,
+      { params: { page } }
+    );
+    return data;
+  },
+
+  async discover(
+    params: TmdbDiscoverParams = {}
+  ): Promise<TmdbPaginatedResponse<TmdbMovie>> {
+    const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbMovie>>(
+      "/discover/movie",
+      { params: { include_adult: false, ...params } }
     );
     return data;
   },

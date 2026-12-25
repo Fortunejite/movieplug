@@ -8,12 +8,14 @@ import { Calendar, Clock, Info, Play } from "lucide-react";
 import { useTrendingMovies } from "@/hooks/queries/use-trending";
 import {
   useMovieDetails,
+  useMovieImages,
   useMovieVideos,
 } from "@/hooks/queries/use-movie-details";
 import {
   formatReleaseYear,
   formatRuntime,
   getTmdbBackdropUrl,
+  getTmdbLogoUrl,
   truncateText,
 } from "@/lib/utils";
 import { HeroSkeleton } from "@/components/shared/loading-skeleton";
@@ -38,9 +40,22 @@ export function HeroSection() {
   }, [trendingData]);
 
   const { data: movieDetails } = useMovieDetails(featuredMovie?.id);
+  const { data: imagesData } = useMovieImages(featuredMovie?.id);
   const { data: videosData, isLoading: isVideosLoading } = useMovieVideos(
     featuredMovie?.id
   );
+
+  const logoUrl = useMemo(() => {
+    const logos = imagesData?.logos ?? [];
+    if (logos.length === 0) return null;
+
+    const preferred =
+      logos.find((l) => l.iso_639_1 === "en") ??
+      logos.find((l) => l.iso_639_1 === null) ??
+      logos[0];
+
+    return getTmdbLogoUrl(preferred?.file_path, "w500");
+  }, [imagesData]);
 
   const trailerKey = useMemo(() => {
     const videos = videosData?.results ?? [];
@@ -60,7 +75,7 @@ export function HeroSection() {
 
   if (isTrendingError || !featuredMovie) {
     return (
-      <section className="relative w-full pt-28 pb-12 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto">
+      <section className="relative w-full py-12 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto">
         <ErrorState
           error={trendingError}
           title="Featured movie unavailable"
@@ -82,7 +97,7 @@ export function HeroSection() {
     <>
       <section
         aria-label={`Featured: ${featuredMovie.title}`}
-        className="relative w-full min-h-[78vh] sm:min-h-[85vh] lg:min-h-[90vh] flex items-end overflow-hidden bg-[#080808]"
+        className="relative w-full min-h-[calc(82vh-64px)] sm:min-h-[calc(84vh-72px)] lg:min-h-[calc(88vh-72px)] flex items-end overflow-hidden bg-[#080808]"
       >
         {/* Backdrop Image */}
         {backdropUrl ? (
@@ -103,7 +118,7 @@ export function HeroSection() {
         />
 
         {/* Hero Editorial Content */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20 pt-32">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20 pt-10 sm:pt-14">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -126,10 +141,24 @@ export function HeroSection() {
               ))}
             </div>
 
-            {/* Title */}
-            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[84px] leading-[0.94] tracking-wide text-white drop-shadow-sm">
-              {featuredMovie.title}
-            </h1>
+            {/* Movie Logo Artwork (with Bebas Neue title fallback) */}
+            {logoUrl ? (
+              <div className="mb-2">
+                <h1 className="sr-only">{featuredMovie.title}</h1>
+                <Image
+                  src={logoUrl}
+                  alt={featuredMovie.title}
+                  width={460}
+                  height={160}
+                  priority
+                  className="max-w-[260px] sm:max-w-[360px] lg:max-w-[440px] max-h-28 sm:max-h-36 w-auto h-auto object-contain object-left drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] select-none"
+                />
+              </div>
+            ) : (
+              <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[84px] leading-[0.94] tracking-wide text-white drop-shadow-sm">
+                {featuredMovie.title}
+              </h1>
+            )}
 
             {/* Metadata Row */}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-[#A1A1AA]">

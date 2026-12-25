@@ -8,6 +8,7 @@ const ALLOWED_PATH_PREFIXES = [
   "tv/",
   "genre/",
   "search/",
+  "discover/",
 ];
 
 function isAllowedEndpoint(endpoint: string): boolean {

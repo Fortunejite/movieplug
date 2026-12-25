@@ -9,14 +9,14 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Movies", href: "/movies" },
   { label: "TV Shows", href: "/tv" },
-  { label: "Trending", href: "/trending" },
+  { label: "Discover", href: "/discover" },
 ] as const;
 
 export const FOOTER_NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Movies", href: "/movies" },
   { label: "TV Shows", href: "/tv" },
-  { label: "Trending", href: "/trending" },
+  { label: "Discover", href: "/discover" },
 ] as const;
 
 export const FOOTER_LEGAL_LINKS = [

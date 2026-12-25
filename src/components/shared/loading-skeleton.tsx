@@ -20,10 +20,10 @@ export function HeroSkeleton() {
   return (
     <section
       aria-label="Loading featured title"
-      className="relative w-full min-h-[78vh] sm:min-h-[84vh] flex items-end bg-[#080808] overflow-hidden"
+      className="relative w-full min-h-[calc(82vh-64px)] sm:min-h-[calc(84vh-72px)] flex items-end bg-[#080808] overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#111111] to-[#141414] animate-pulse" />
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20 pt-32">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20 pt-12 sm:pt-16">
         <div className="max-w-2xl space-y-5">
           <div className="flex items-center gap-2.5">
             <SkeletonBlock className="h-6 w-28 rounded-full" />

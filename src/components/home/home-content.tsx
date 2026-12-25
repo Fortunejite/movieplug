@@ -80,7 +80,7 @@ export function HomeContent() {
         <MovieCarousel
           title="Trending Now"
           subtitle="Most watched films across the globe this week"
-          viewAllHref="/trending"
+          viewAllHref="/discover"
           items={trendingItems}
           isLoading={trending.isLoading}
           isError={trending.isError}

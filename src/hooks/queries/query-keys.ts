@@ -18,12 +18,22 @@ export const tmdbQueryKeys = {
     [...tmdbQueryKeys.movies(), "videos", movieId] as const,
   movieCredits: (movieId: number) =>
     [...tmdbQueryKeys.movies(), "credits", movieId] as const,
+  movieImages: (movieId: number) =>
+    [...tmdbQueryKeys.movies(), "images", movieId] as const,
+  similarMovies: (movieId: number, page = 1) =>
+    [...tmdbQueryKeys.movies(), "similar", movieId, page] as const,
+  recommendedMovies: (movieId: number, page = 1) =>
+    [...tmdbQueryKeys.movies(), "recommendations", movieId, page] as const,
+  discoverMovies: (params: Record<string, unknown>) =>
+    [...tmdbQueryKeys.movies(), "discover", params] as const,
 
   tv: () => [...tmdbQueryKeys.all, "tv"] as const,
   trendingTv: (page = 1) => [...tmdbQueryKeys.tv(), "trending", page] as const,
   popularTv: (page = 1) => [...tmdbQueryKeys.tv(), "popular", page] as const,
   topRatedTv: (page = 1) => [...tmdbQueryKeys.tv(), "top-rated", page] as const,
   onTheAirTv: (page = 1) => [...tmdbQueryKeys.tv(), "on-the-air", page] as const,
+  discoverTv: (params: Record<string, unknown>) =>
+    [...tmdbQueryKeys.tv(), "discover", params] as const,
 
   genres: () => [...tmdbQueryKeys.all, "genres"] as const,
   movieGenres: () => [...tmdbQueryKeys.genres(), "movie"] as const,

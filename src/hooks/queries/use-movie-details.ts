@@ -28,3 +28,30 @@ export function useMovieCredits(movieId?: number) {
     staleTime: 1000 * 60 * 15,
   });
 }
+
+export function useMovieImages(movieId?: number) {
+  return useQuery({
+    queryKey: tmdbQueryKeys.movieImages(movieId ?? 0),
+    queryFn: () => movieService.getImages(movieId!),
+    enabled: Boolean(movieId),
+    staleTime: 1000 * 60 * 30,
+  });
+}
+
+export function useSimilarMovies(movieId?: number, page = 1) {
+  return useQuery({
+    queryKey: tmdbQueryKeys.similarMovies(movieId ?? 0, page),
+    queryFn: () => movieService.getSimilar(movieId!, page),
+    enabled: Boolean(movieId),
+    staleTime: 1000 * 60 * 15,
+  });
+}
+
+export function useRecommendedMovies(movieId?: number, page = 1) {
+  return useQuery({
+    queryKey: tmdbQueryKeys.recommendedMovies(movieId ?? 0, page),
+    queryFn: () => movieService.getRecommendations(movieId!, page),
+    enabled: Boolean(movieId),
+    staleTime: 1000 * 60 * 15,
+  });
+}

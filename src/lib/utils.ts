@@ -33,6 +33,23 @@ export function getTmdbProfileUrl(
   return `${TMDB_IMAGE_BASE_URL}/${size}${path}`;
 }
 
+export function getTmdbLogoUrl(
+  path: string | null | undefined,
+  size: TmdbPosterSize = "w500"
+): string | null {
+  if (!path) return null;
+  return `${TMDB_IMAGE_BASE_URL}/${size}${path}`;
+}
+
+export function formatCurrency(amount?: number | null): string | null {
+  if (!amount || amount <= 0) return null;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export function formatReleaseYear(dateString?: string | null): string {
   if (!dateString) return "TBA";
   const year = dateString.slice(0, 4);
