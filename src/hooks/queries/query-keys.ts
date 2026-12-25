@@ -1,0 +1,34 @@
+export const tmdbQueryKeys = {
+  all: ["tmdb"] as const,
+
+  movies: () => [...tmdbQueryKeys.all, "movies"] as const,
+  trendingMovies: (page = 1) =>
+    [...tmdbQueryKeys.movies(), "trending", page] as const,
+  popularMovies: (page = 1) =>
+    [...tmdbQueryKeys.movies(), "popular", page] as const,
+  nowPlayingMovies: (page = 1) =>
+    [...tmdbQueryKeys.movies(), "now-playing", page] as const,
+  topRatedMovies: (page = 1) =>
+    [...tmdbQueryKeys.movies(), "top-rated", page] as const,
+  upcomingMovies: (page = 1) =>
+    [...tmdbQueryKeys.movies(), "upcoming", page] as const,
+  movieDetails: (movieId: number) =>
+    [...tmdbQueryKeys.movies(), "detail", movieId] as const,
+  movieVideos: (movieId: number) =>
+    [...tmdbQueryKeys.movies(), "videos", movieId] as const,
+  movieCredits: (movieId: number) =>
+    [...tmdbQueryKeys.movies(), "credits", movieId] as const,
+
+  tv: () => [...tmdbQueryKeys.all, "tv"] as const,
+  trendingTv: (page = 1) => [...tmdbQueryKeys.tv(), "trending", page] as const,
+  popularTv: (page = 1) => [...tmdbQueryKeys.tv(), "popular", page] as const,
+  topRatedTv: (page = 1) => [...tmdbQueryKeys.tv(), "top-rated", page] as const,
+  onTheAirTv: (page = 1) => [...tmdbQueryKeys.tv(), "on-the-air", page] as const,
+
+  genres: () => [...tmdbQueryKeys.all, "genres"] as const,
+  movieGenres: () => [...tmdbQueryKeys.genres(), "movie"] as const,
+  tvGenres: () => [...tmdbQueryKeys.genres(), "tv"] as const,
+
+  search: (query: string, page = 1) =>
+    [...tmdbQueryKeys.all, "search", query, page] as const,
+};
