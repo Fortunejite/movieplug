@@ -32,6 +32,18 @@ export const tmdbQueryKeys = {
   popularTv: (page = 1) => [...tmdbQueryKeys.tv(), "popular", page] as const,
   topRatedTv: (page = 1) => [...tmdbQueryKeys.tv(), "top-rated", page] as const,
   onTheAirTv: (page = 1) => [...tmdbQueryKeys.tv(), "on-the-air", page] as const,
+  tvDetails: (tvId: number) =>
+    [...tmdbQueryKeys.tv(), "detail", tvId] as const,
+  tvVideos: (tvId: number) =>
+    [...tmdbQueryKeys.tv(), "videos", tvId] as const,
+  tvCredits: (tvId: number) =>
+    [...tmdbQueryKeys.tv(), "credits", tvId] as const,
+  tvImages: (tvId: number) =>
+    [...tmdbQueryKeys.tv(), "images", tvId] as const,
+  similarTv: (tvId: number, page = 1) =>
+    [...tmdbQueryKeys.tv(), "similar", tvId, page] as const,
+  recommendedTv: (tvId: number, page = 1) =>
+    [...tmdbQueryKeys.tv(), "recommendations", tvId, page] as const,
   discoverTv: (params: Record<string, unknown>) =>
     [...tmdbQueryKeys.tv(), "discover", params] as const,
 

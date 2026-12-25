@@ -1,8 +1,12 @@
 import { apiClient } from "@/lib/axios";
 import type {
+  TmdbCreditsResponse,
   TmdbDiscoverParams,
+  TmdbImagesResponse,
   TmdbPaginatedResponse,
   TmdbTvShow,
+  TmdbTvShowDetails,
+  TmdbVideosResponse,
 } from "./types";
 
 export const tvService = {
@@ -55,6 +59,55 @@ export const tvService = {
     const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbTvShow>>(
       "/discover/tv",
       { params: { include_adult: false, ...params } }
+    );
+    return data;
+  },
+
+  async getDetails(tvId: number): Promise<TmdbTvShowDetails> {
+    const { data } = await apiClient.get<TmdbTvShowDetails>(`/tv/${tvId}`);
+    return data;
+  },
+
+  async getVideos(tvId: number): Promise<TmdbVideosResponse> {
+    const { data } = await apiClient.get<TmdbVideosResponse>(
+      `/tv/${tvId}/videos`
+    );
+    return data;
+  },
+
+  async getCredits(tvId: number): Promise<TmdbCreditsResponse> {
+    const { data } = await apiClient.get<TmdbCreditsResponse>(
+      `/tv/${tvId}/credits`
+    );
+    return data;
+  },
+
+  async getImages(tvId: number): Promise<TmdbImagesResponse> {
+    const { data } = await apiClient.get<TmdbImagesResponse>(
+      `/tv/${tvId}/images`,
+      { params: { include_image_language: "en,null" } }
+    );
+    return data;
+  },
+
+  async getSimilar(
+    tvId: number,
+    page = 1
+  ): Promise<TmdbPaginatedResponse<TmdbTvShow>> {
+    const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbTvShow>>(
+      `/tv/${tvId}/similar`,
+      { params: { page } }
+    );
+    return data;
+  },
+
+  async getRecommendations(
+    tvId: number,
+    page = 1
+  ): Promise<TmdbPaginatedResponse<TmdbTvShow>> {
+    const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbTvShow>>(
+      `/tv/${tvId}/recommendations`,
+      { params: { page } }
     );
     return data;
   },

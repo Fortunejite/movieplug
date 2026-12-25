@@ -65,6 +65,16 @@ export interface TmdbTvShowDetails extends Omit<TmdbTvShow, "genre_ids"> {
   number_of_seasons: number;
   status: string;
   tagline: string;
+  created_by?: Array<{
+    id: number;
+    name: string;
+    profile_path: string | null;
+  }>;
+  networks?: Array<{
+    id: number;
+    name: string;
+    logo_path: string | null;
+  }>;
 }
 
 export interface TmdbVideo {
