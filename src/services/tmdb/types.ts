@@ -58,6 +58,38 @@ export interface TmdbTvShow {
   original_language: string;
 }
 
+export interface TmdbSeasonSummary {
+  id: number;
+  name: string;
+  season_number: number;
+  episode_count: number;
+  poster_path: string | null;
+  air_date: string | null;
+  overview: string;
+}
+
+export interface TmdbEpisode {
+  id: number;
+  name: string;
+  overview: string;
+  episode_number: number;
+  season_number: number;
+  still_path: string | null;
+  air_date: string | null;
+  runtime: number | null;
+  vote_average: number;
+}
+
+export interface TmdbSeasonDetailsResponse {
+  id: number;
+  name: string;
+  overview: string;
+  season_number: number;
+  poster_path: string | null;
+  air_date: string | null;
+  episodes: TmdbEpisode[];
+}
+
 export interface TmdbTvShowDetails extends Omit<TmdbTvShow, "genre_ids"> {
   genres: TmdbGenre[];
   episode_run_time: number[];
@@ -65,6 +97,7 @@ export interface TmdbTvShowDetails extends Omit<TmdbTvShow, "genre_ids"> {
   number_of_seasons: number;
   status: string;
   tagline: string;
+  seasons?: TmdbSeasonSummary[];
   created_by?: Array<{
     id: number;
     name: string;

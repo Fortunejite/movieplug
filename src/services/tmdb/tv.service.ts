@@ -4,6 +4,7 @@ import type {
   TmdbDiscoverParams,
   TmdbImagesResponse,
   TmdbPaginatedResponse,
+  TmdbSeasonDetailsResponse,
   TmdbTvShow,
   TmdbTvShowDetails,
   TmdbVideosResponse,
@@ -108,6 +109,16 @@ export const tvService = {
     const { data } = await apiClient.get<TmdbPaginatedResponse<TmdbTvShow>>(
       `/tv/${tvId}/recommendations`,
       { params: { page } }
+    );
+    return data;
+  },
+
+  async getSeasonDetails(
+    tvId: number,
+    seasonNumber: number
+  ): Promise<TmdbSeasonDetailsResponse> {
+    const { data } = await apiClient.get<TmdbSeasonDetailsResponse>(
+      `/tv/${tvId}/season/${seasonNumber}`
     );
     return data;
   },

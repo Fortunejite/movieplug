@@ -44,6 +44,8 @@ export const tmdbQueryKeys = {
     [...tmdbQueryKeys.tv(), "similar", tvId, page] as const,
   recommendedTv: (tvId: number, page = 1) =>
     [...tmdbQueryKeys.tv(), "recommendations", tvId, page] as const,
+  tvSeason: (tvId: number, seasonNumber: number) =>
+    [...tmdbQueryKeys.tv(), "season", tvId, seasonNumber] as const,
   discoverTv: (params: Record<string, unknown>) =>
     [...tmdbQueryKeys.tv(), "discover", params] as const,
 

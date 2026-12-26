@@ -79,3 +79,12 @@ export function useRecommendedTvShows(tvId?: number, page = 1) {
     staleTime: 1000 * 60 * 15,
   });
 }
+
+export function useTvSeasonDetails(tvId?: number, seasonNumber?: number) {
+  return useQuery({
+    queryKey: tmdbQueryKeys.tvSeason(tvId ?? 0, seasonNumber ?? 1),
+    queryFn: () => tvService.getSeasonDetails(tvId!, seasonNumber!),
+    enabled: Boolean(tvId) && typeof seasonNumber === "number" && seasonNumber >= 0,
+    staleTime: 1000 * 60 * 15,
+  });
+}

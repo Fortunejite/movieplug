@@ -276,19 +276,22 @@ export function TvDetailsContent({ tvId }: TvDetailsContentProps) {
 
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href={`/tv/${show.id}/watch?season=1&episode=1`}
+                    className="inline-flex items-center gap-2.5 rounded-xl bg-[#F20D25] hover:bg-[#d90b20] active:scale-[0.98] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#F20D25]/25 transition-all"
+                  >
+                    <Play className="h-4 w-4 fill-white" />
+                    <span>Watch S1 E1</span>
+                  </Link>
+
                   <button
                     type="button"
                     onClick={() => setIsTrailerOpen(true)}
-                    className="inline-flex items-center gap-2.5 rounded-xl bg-[#F20D25] hover:bg-[#d90b20] active:scale-[0.98] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#F20D25]/25 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.98] backdrop-blur-md border border-white/15 px-6 py-3 text-sm sm:text-base font-semibold text-white transition-all cursor-pointer"
                   >
-                    <Play className="h-4 w-4 fill-white" />
+                    <Tv className="h-4 w-4" />
                     <span>Watch Trailer</span>
                   </button>
-
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-[#262626] bg-[#111111]/80 px-4 py-3 text-xs sm:text-sm text-[#A1A1AA]">
-                    <Tv className="h-4 w-4 text-[#FF650D]" />
-                    <span>Streaming providers coming soon</span>
-                  </span>
                 </div>
 
                 {/* Series Info */}
