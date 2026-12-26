@@ -250,8 +250,11 @@ export function HeroSection() {
         {/* Cinematic Gradient Overlays */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_100%_100%_at_bottom_left,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.65)_38%,rgba(0,0,0,0.22)_68%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0
+            bg-[radial-gradient(ellipse_100%_100%_at_bottom,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.65)_38%,rgba(0,0,0,0.22)_68%,transparent_100%)]
+            md:bg-[radial-gradient(ellipse_100%_100%_at_bottom_left,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.65)_38%,rgba(0,0,0,0.22)_68%,transparent_100%)]"
         />
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#080808] to-transparent"

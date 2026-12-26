@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans } from "next/font/google";
 import { QueryProvider } from "@/components/providers/query-provider";
 import "./globals.css";
+import { Navbar } from "@/components/navigation/navbar";
+import { Footer } from "@/components/layout/footer";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -40,7 +42,13 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${dmSans.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#080808] text-white font-sans selection:bg-[#F20D25] selection:text-white">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <div className="flex min-h-screen flex-col bg-[#080808] text-white">
+            <Navbar />
+            {children}
+            <Footer />
+          </div>
+        </QueryProvider>
       </body>
     </html>
   );

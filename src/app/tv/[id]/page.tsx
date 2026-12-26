@@ -1,6 +1,4 @@
-import { Navbar } from "@/components/navigation/navbar";
-import { Footer } from "@/components/layout/footer";
-import { TvDetailsContent } from "@/components/tv/details/tv-details-content";
+import { TvDetailsContent } from '@/components/tv/details/tv-details-content';
 
 export default async function TvDetailsPage({
   params,
@@ -10,11 +8,5 @@ export default async function TvDetailsPage({
   const { id } = await params;
   const tvId = Number(id);
 
-  return (
-    <div className="flex min-h-screen flex-col bg-[#080808] text-white">
-      <Navbar />
-      <TvDetailsContent tvId={tvId} />
-      <Footer />
-    </div>
-  );
+  return <TvDetailsContent tvId={tvId} />;
 }
