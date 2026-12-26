@@ -59,7 +59,7 @@ export function Footer() {
         {/* Bottom Bar + TMDB Attribution */}
         <div className="mt-12 flex flex-col gap-4 border-t border-[#262626] pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[#A1A1AA]">
-            © {new Date().getFullYear()} Movieplug. All rights reserved.
+            © {2026} Movieplug. All rights reserved.
           </p>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs text-[#A1A1AA]">
